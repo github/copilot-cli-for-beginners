@@ -24,7 +24,7 @@ Enter
 Sleep 5s
 
 # Execute the prompt
-Type "Write a Python function that takes a list of books and returns statistics: total count, number read, number unread, oldest and newest book"
+Type "Write a Python function for a list of Book objects. Use book.read and book.year. Return the total, read and unread counts and the oldest and newest books by year. Handle an empty list. Show only the function. Do not run commands or edit files."
 Sleep 2s
 Enter
 
@@ -84,7 +84,47 @@ Hide
 Type " "
 Backspace
 Show
-Sleep 2s
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
 
 # Nudge TUI to scroll to input area
 Type " "

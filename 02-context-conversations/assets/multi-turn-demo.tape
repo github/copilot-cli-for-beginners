@@ -170,11 +170,61 @@ Show
 Sleep 1s
 
 # Prompt 3
-Type "Which issue should I fix first and show me how?"
+Type "Which issue should I fix first? Show a short example of the fix, but do not edit files or run commands."
 Sleep 2s
 Enter
 
 # Wait for response (with periodic nudges to keep input visible)
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
+Sleep 3s
+Hide
+Type " "
+Backspace
+Show
 Sleep 3s
 Hide
 Type " "
