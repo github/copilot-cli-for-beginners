@@ -33,8 +33,8 @@
       "chapter": "01-setup-and-first-steps",
       "name": "generate-code-demo",
       "description": "Generate a Python function from a natural language description",
-      "responseWait": 35,
-      "prompt": "Write a Python function that takes a list of books and returns statistics: total count, number read, number unread, oldest and newest book"
+      "responseWait": 60,
+      "prompt": "Write a Python function that takes a list of books and returns statistics: total count, number read, number unread, oldest and newest book. Show the code in your reply and do not edit any files."
     },
     {
       "chapter": "02-context-conversations",
@@ -55,7 +55,7 @@
       "prompts": [
         "@samples/book-app-project/ Give me an overview of this project",
         "What are the main code quality issues?",
-        { "text": "Which issue should I fix first and show me how?", "responseWait": 45 }
+        { "text": "Which issue should I fix first? Show a short example of the fix, but do not edit files or run commands.", "responseWait": 75 }
       ]
     },
     {
@@ -102,6 +102,7 @@
       "chapter": "04-agents-custom-instructions",
       "name": "python-reviewer-demo",
       "description": "Agent-based Python code review for type hints, error handling, and PEP 8",
+      "responseWait": 60,
       "prompt": "As a Python code quality expert, review @samples/book-app-project/books.py for type hints, error handling, and PEP 8 compliance"
     },
     {

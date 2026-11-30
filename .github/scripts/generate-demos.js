@@ -20,6 +20,10 @@
  *   npm run generate:vhs -- --chapter 03 --chapter 05
  *   npm run generate:vhs -- --file path/to/demo.tape  # single tape file
  *   npm run generate:vhs -- --concurrency 3       # limit to 3 at a time
+ *   npm run generate:vhs -- --model claude-sonnet-5.5  # use another model
+ *
+ * Every recording uses Copilot Fusion (--model fusion) unless --model sets
+ * another model.
  *
  * Requirements:
  *   - VHS: brew install vhs
@@ -41,6 +45,9 @@ const realCopilotHome = process.env.COPILOT_HOME || join(homedir(), '.copilot');
 
 // Total attempts for a demo whose GIF shows the promo banner
 const MAX_ATTEMPTS = 3;
+
+// The model of every recording. "fusion" selects Copilot Fusion.
+const DEFAULT_MODEL = 'fusion';
 
 // Reads a JSON file that Copilot CLI writes. These files start with "//" comment
 // lines, so the comments are removed before parsing.
@@ -72,14 +79,32 @@ function createRecordingHome(loginState) {
   // Streamer mode hides quota details. Auto-update off keeps the CLI version
   // the same for the whole batch. Connectors and memory off keep account-level
   // data (such as a Slack connector or saved memories) out of the recordings,
-  // and stop the recordings from saving new memories.
-  const settings = { streamerMode: true, autoUpdate: false, connectors: false, memory: false };
+  // and stop the recordings from saving new memories. Reasoning off keeps the
+  // long reasoning summaries of some models (Copilot Fusion can pick one) off
+  // the screen, so the GIF shows the answer instead. The footer settings hide
+  // details of the recording machine (directory, branch, pull request, CI,
+  // and username), which are not course content.
+  const settings = {
+    streamerMode: true,
+    autoUpdate: false,
+    connectors: false,
+    memory: false,
+    showReasoning: false,
+    footer: {
+      showDirectory: false,
+      showBranch: false,
+      showPullRequest: false,
+      showCiStatus: false,
+      showUsername: false,
+      showQuota: false
+    }
+  };
   writeFileSync(join(dir, 'settings.json'), JSON.stringify(settings, null, 2) + '\n');
   writeFileSync(join(dir, 'config.json'), JSON.stringify({
     ...loginState,
-    // Skips the "Confirm folder trust" prompt (--yolo does not skip it)
+    // Skips the "Confirm folder trust" prompt (permission flags do not skip it)
     trustedFolders: [realpathSync(rootDir)],
-    // Uses the default model and features that learners get
+    // Uses the features that learners get (the --model option sets the model)
     staff: false
   }, null, 2) + '\n');
   return dir;
@@ -178,6 +203,7 @@ const args = process.argv.slice(2);
 const chapters = [];
 const files = [];
 let concurrency = 5;
+let model = DEFAULT_MODEL;
 
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--chapter' && args[i + 1]) {
@@ -186,18 +212,31 @@ for (let i = 0; i < args.length; i++) {
     files.push(args[++i]);
   } else if (args[i] === '--concurrency' && args[i + 1]) {
     concurrency = parseInt(args[++i], 10);
+  } else if (args[i] === '--model' && args[i + 1]) {
+    model = args[++i];
   }
 }
 
-// Create a wrapper script that injects --yolo and --allow-all-paths so copilot
-// runs non-interactively. The tape just types "copilot" which looks clean in
-// the recording, but the wrapper adds flags behind the scenes.
+// Create a wrapper script that injects permission rules and --model so copilot
+// runs without approval prompts and with the same model in every GIF. The tape
+// just types "copilot", which looks clean in the recording, but the wrapper adds
+// flags behind the scenes. The wrapper uses --allow-tool rules instead of --yolo,
+// because --yolo shows an "Allow All" label that learners do not see by default.
 const wrapperDir = join(rootDir, '.vhs-wrapper');
+const PERMISSION_FLAGS = [
+  '--allow-tool=shell',
+  '--allow-tool=write',
+  '--allow-tool=read',
+  '--allow-tool=url',
+  '--allow-tool=github-mcp-server',
+  '--allow-all-paths',
+  '--allow-all-urls'
+].join(' ');
 function setupCopilotWrapper() {
   const realCopilot = execSync('which copilot', { encoding: 'utf8' }).trim();
   mkdirSync(wrapperDir, { recursive: true });
   const wrapperPath = join(wrapperDir, 'copilot');
-  writeFileSync(wrapperPath, `#!/bin/bash\nexec "${realCopilot}" --yolo --allow-all-paths "$@"\n`);
+  writeFileSync(wrapperPath, `#!/bin/bash\nexec "${realCopilot}" ${PERMISSION_FLAGS} --model=${model} "$@"\n`);
   chmodSync(wrapperPath, '755');
   return `${wrapperDir}:${process.env.PATH}`;
 }
@@ -398,9 +437,9 @@ async function main() {
   tapeFiles.forEach(f => console.log('  - ' + relative(rootDir, f)));
   console.log('');
 
-  // Set up copilot wrapper so --yolo is injected transparently
+  // Set up copilot wrapper so permission rules and --model are injected transparently
   const wrappedPath = setupCopilotWrapper();
-  console.log('Copilot wrapper: --yolo injected via PATH');
+  console.log(`Copilot wrapper: permission rules and --model=${model} injected via PATH`);
 
   const startTime = Date.now();
   const cacheDir = mkdtempSync(join(tmpdir(), 'copilot-recording-cache-'));

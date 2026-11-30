@@ -170,7 +170,8 @@ Need a function you'd otherwise spend 15 minutes googling? Still in your session
 
 ```
 > Write a Python function that takes a list of books and returns statistics: 
-  total count, number read, number unread, oldest and newest book
+  total count, number read, number unread, oldest and newest book.
+  Show the code in your reply and do not edit any files.
 ```
 
 ---
