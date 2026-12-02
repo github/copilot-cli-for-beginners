@@ -11,7 +11,7 @@ This is a **beginner-friendly educational course** teaching GitHub Copilot CLI. 
 - **Audience**: Beginners with no AI/ML experience. Explain every technical term on first use.
 - **Tone**: Friendly, encouraging, practical. Avoid jargon without explanation.
 - **Examples**: All code blocks and `copilot` commands must be copy-paste ready. Test them mentally before including.
-- **Naming**: Use kebab-case for session names, file names, and identifiers (e.g., `book-app-review`, not `book app review`).
+- **Naming**: Use kebab-case for session names (e.g., `book-app-review`) and file names, preserving language and tool conventions such as snake_case Python modules and identifiers and `test_*.py` test files.
 - **Command syntax**: Standardize flag format — use `--flag=value` consistently when a value is required, `--flag` when boolean.
 - **Precision**: Don't over-specify tool behavior that may vary across shells or OS. Describe what the user will see, not implementation details.
 - **Fallbacks**: When referencing tool version requirements (e.g., `gh` CLI version), always include upgrade instructions or a manual alternative.
@@ -47,7 +47,7 @@ Do not deviate from this structure when editing or adding chapter content.
 ## Markdown Formatting
 
 - Use standard GitHub-Flavored Markdown.
-- Images go in the repo-root `assets/` directory.
+- Place shared images in the repo-root `assets/` directory and chapter-specific images in the chapter's `assets/` directory.
 - Use relative links for cross-chapter references (e.g., `../03-development-workflows/README.md`).
 - Emoji usage is encouraged for section headers (matching existing style).
 
@@ -66,5 +66,5 @@ Do not deviate from this structure when editing or adding chapter content.
 | Glossary term introduced | `GLOSSARY.md` — add definition in alphabetical order |
 | npm scripts changed | `package.json`, `AGENTS.md` (build section) |
 | Devcontainer updated | `.devcontainer/devcontainer.json`, Chapter 00 (setup instructions) |
-| Image or banner changed | `assets/` directory, any README referencing the image |
+| Image or banner changed | The relevant root or chapter `assets/` directory, any README referencing the image |
 | Copilot CLI version requirements change | Chapter 00, Chapter 01, `.devcontainer/devcontainer.json` |
