@@ -56,7 +56,7 @@ Do not deviate from this structure when editing or adding chapter content.
 | New chapter added | `README.md` (course table), `AGENTS.md` (structure table), `assets/learning-path.png` |
 | Chapter content updated | The chapter's `README.md`, verify cross-references in adjacent chapters |
 | New sample app variant added | `AGENTS.md` (structure table), `samples/` directory, relevant chapter references |
-| Sample app code changed | `samples/book-app-project/tests/` (update/add tests), chapters referencing that code |
+| Sample app code changed | Update/add tests in the changed sample's test directory and update chapters referencing that code |
 | Bug intentionally added to buggy samples | `samples/book-app-buggy/` or `samples/buggy-code/` only — do NOT update tests |
 | New skill added | `.github/skills/{skill-name}/SKILL.md`, `samples/skills/` (example copy), Chapter 05 |
 | New agent template added | `samples/agents/`, Chapter 04 |
