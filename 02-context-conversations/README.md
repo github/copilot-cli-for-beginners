@@ -326,6 +326,8 @@ copilot --resume="my book app review"
 
 > 💡 **How do I find a session ID?** You don't need to memorize them. Running `copilot --resume` without an ID shows an interactive list of your previous sessions, their names, IDs, and when they were last active. Just pick the one you want.
 >
+> **Want a quick list without opening the interactive CLI?** Run `copilot sessions list` in your terminal to print your sessions, and add `--json` if you want output a script can read. This command was added in Copilot CLI v1.0.125, so if it isn't recognized, run `copilot update` or use `copilot --resume` instead.
+>
 > **What about multiple terminals?** Each terminal window is its own session with its own context. If you have Copilot CLI open in three terminals, that's three separate sessions. Running `--resume` from any terminal lets you browse all of them. The `--continue` flag grabs the session from the current working directory first; if none exists there, it picks the most recently active session.
 >
 > **Can I switch sessions without restarting?** Yes. Use the `/resume` slash command from inside an active session:
