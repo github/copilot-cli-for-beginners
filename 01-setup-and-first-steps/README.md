@@ -416,7 +416,7 @@ That's it for getting started! As you become comfortable, you can explore additi
 | `/instructions` | View and manage all loaded instruction files for the current session |
 | `/mcp` | Open the plugins dashboard (focused on MCP servers); use `/mcp config` for the dedicated MCP setup wizard |
 | `/plugin` | Open the plugins dashboard to browse, install, enable, and update plugins |
-| `/settings` | Open an interactive dialog to browse and edit all user settings in one place |
+| `/settings` | Open an interactive dialog to browse and edit all user settings in one place (`/config` opens the same dashboard) |
 | `/skills` | Open the plugins dashboard (focused on skills) to discover and manage skills |
 | `/subagents` | View and manage subagents running in the current session |
 
@@ -471,7 +471,7 @@ That's it for getting started! As you become comfortable, you can explore additi
 | `/rewind` | Open a timeline picker to roll back to any earlier point in the conversation; optionally restores the files Copilot changed (works without git) |
 | `/usage` | Display session usage metrics and statistics, including quota progress bars |
 | `/session` | Show session info and workspace summary; use `/session delete`, `/session delete <id>`, or `/session delete-all` to remove sessions |
-| `/share` | Export session as a markdown file, GitHub gist, or self-contained HTML file |
+| `/share` | Export session as a markdown file, GitHub gist, or self-contained HTML file (works even while a response is still generating) |
 | `/every <interval> <prompt>` | Schedule a prompt to run on a recurring interval (e.g., `/every 1h summarize new commits`). Use natural language for the interval. `/loop` is an alias for `/every`. |
 | `/after <time> <prompt>` | Schedule a prompt to run once after a delay (e.g., `/after 30m run tests`). Use natural language for the time. |
 
@@ -482,7 +482,7 @@ That's it for getting started! As you become comfortable, you can explore additi
 | Command | What It Does |
 |---------|--------------|
 | `/statusline` (or `/footer`) | Customize which items appear in the status bar at the bottom of the session (directory, branch, effort, context window, quota) |
-| `/theme` | View or set terminal theme |
+| `/theme` | View or set terminal theme (`/settings theme` opens a picker with a live preview) |
 | `/vim` | Enable or disable Vim mode for modal editing in the composer. Type naturally with vim keybindings like `hjkl` for navigation and `i`, `a`, `o` for insert mode |
 | `/voice` | Dictate your prompt using local speech-to-text — speak naturally instead of typing |
 
