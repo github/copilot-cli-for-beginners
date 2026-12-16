@@ -4,13 +4,16 @@ description: "Weekly check (Mondays) for new GitHub Copilot CLI features and upd
 on:
   schedule: weekly on monday
   workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: read
 engine:
   id: copilot
 tools:
-  bash: ["curl", "gh"]
+  bash: ["curl"]
   edit:
   github:
-    toolsets: [repos]
+    toolsets: [repos, pull_requests]
 safe-outputs:
   allowed-domains:
     - github.com
@@ -26,13 +29,11 @@ You are a documentation maintainer for the Copilot CLI for Beginners repository.
 
 ## Step 1 — Gather recent Copilot CLI updates
 
-Read the CLI changelog and extract the latest entries from the past 7 days:
+Use the GitHub tools for every GitHub lookup in this workflow. The `gh` CLI is not authenticated in this environment.
 
-```bash
-gh api repos/github/copilot-cli/contents/changelog.md -H "Accept: application/vnd.github.raw"
-```
+Read the CLI changelog (`changelog.md` in the `github/copilot-cli` repo) with `get_file_contents` and extract the latest entries from the past 7 days.
 
-Also use `gh` CLI to check the latest releases and commits in the `github/copilot-cli` repo.
+Also use `list_releases`, `get_release_by_tag`, and `list_commits` to check the latest releases and commits in the `github/copilot-cli` repo.
 
 Only consider features that have shipped in a stable GitHub release. Use the GitHub Releases API metadata as the source of truth and exclude every release where `draft` or `prerelease` is `true`. Do not use version names, changelog entries, or wording such as "production-ready" to override that metadata. A changelog entry or commit is eligible only if you verify that it is included in a stable release published within the past 7 days. Ignore unreleased changes and changes available only in prerelease versions.
 
@@ -44,7 +45,7 @@ Look for:
 
 ## Step 2 — Check for existing open PRs to avoid duplicates
 
-Before doing any content comparison, list all open pull requests in this repo that have the `automated-update` or `copilot-cli-updates` labels. Read their titles and descriptions to understand which features or changes each PR already covers. Build a list of features that are **already addressed** by existing PRs — you must exclude those features from any updates you propose later. If every feature you found in Step 1 is already covered by an open PR, stop here and report that no new updates are needed.
+Before doing any content comparison, use `list_pull_requests` (state `open`, base `main`) to list the open pull requests in this repo, and read all pages of results. Keep the PRs that have the `automated-update` or `copilot-cli-updates` labels. Read their titles and descriptions to understand which features or changes each PR already covers. Build a list of features that are **already addressed** by existing PRs — you must exclude those features from any updates you propose later. If you can't list the open pull requests, don't create a pull request. Call `report_incomplete` and explain what failed. If every feature you found in Step 1 is already covered by an open PR, stop here and report that no new updates are needed.
 
 ## Step 3 — Compare against the current course content
 
