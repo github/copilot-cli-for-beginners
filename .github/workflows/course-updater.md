@@ -65,6 +65,8 @@ If updates are needed, make a decision on which chapter(s) need to be updated.
 
 If the new information can be added to existing chapter(s), edit those chapters to include refinements, new sections, or updated information as needed. Remember that this course targets beginners, so ensure that any new content is explained clearly and simply, with examples if possible.
 
+Do not put Copilot CLI version numbers in the course content, and do not say which version added a feature (for example, "added in v1.0.125"). Versions change often, so this text soon becomes out of date. This rule takes priority over any repository instruction to mention a minimum version. You can name versions in the pull request body.
+
 ## Step 5 — Open a pull request
 
 Create a pull request with your changes, using the `main` branch as the base branch. The PR title should summarize what was updated (e.g., "Add /plan command documentation"). The PR body should list:

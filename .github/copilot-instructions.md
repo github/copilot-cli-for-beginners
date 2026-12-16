@@ -23,7 +23,7 @@ These patterns were mined from actual PR review feedback and represent recurring
 - When showing multi-step workflows, ensure all prerequisite steps are included (e.g., `git add` before `git diff --staged`).
 - When introducing a concept with an example, use consistent naming throughout the section — don't mix kebab-case and quoted names.
 - When describing a command's behavior, match the level of specificity in the official release notes — don't state behavior that may differ across environments.
-- If a feature requires a minimum tool version, mention the version AND provide a fallback path for users who can't upgrade yet.
+- If a feature requires a minimum tool version, mention the version AND provide a fallback path for users who can't upgrade yet. Exception: don't mention Copilot CLI version numbers in course content, because they change often.
 
 ## Sample Code Conventions
 
