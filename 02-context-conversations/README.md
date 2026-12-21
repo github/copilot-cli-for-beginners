@@ -911,6 +911,13 @@ copilot --add-dir /path/to/directory
 
 # Or in a session:
 > /add-dir /path/to/directory
+
+# Remember the directory for future sessions in this repository:
+> /add-dir /path/to/directory --save
+
+# See allowed directories, or revoke access:
+> /list-dirs
+> /remove-dir /path/to/directory
 ```
 
 **Context fills up too quickly**:

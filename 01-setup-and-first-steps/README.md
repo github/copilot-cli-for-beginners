@@ -447,7 +447,8 @@ That's it for getting started! As you become comfortable, you can explore additi
 
 | Command | What It Does |
 |---------|--------------|
-| `/add-dir <directory>` | Add a directory to allowed list |
+| `/add-dir <directory> [--save]` | Add a directory to the allowed list; add `--save` to remember it for future sessions in the same repository |
+| `/remove-dir <directory>` | Remove a directory from the allowed list (including saved folders) |
 | `/allow-all [on\|off\|show]` | Auto-approve all permission prompts; use `on` to enable, `off` to disable, `show` to check current status |
 | `/permissions` | Switch between approval modes (interactive, plan, autopilot) for controlling how much Copilot can do without asking |
 | `/yolo` | Quick alias for `/allow-all on` — auto-approves all permission prompts. |
