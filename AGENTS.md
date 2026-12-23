@@ -31,7 +31,6 @@ Beginner-friendly course teaching GitHub Copilot CLI. Educational content, not s
 
 - Fix bugs in `samples/book-app-buggy/` or `samples/buggy-code/` — they're intentional
 - Add chapters without updating README.md course table
-- Assume readers know AI/ML terminology
 
 ## Build
 
