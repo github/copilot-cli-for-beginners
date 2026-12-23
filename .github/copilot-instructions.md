@@ -31,7 +31,7 @@ These patterns were mined from actual PR review feedback and represent recurring
 
 ## Chapter Structure
 
-Every chapter (00–07) follows the same pattern in its `README.md`:
+Chapters 01–07 include the following sections in their `README.md`; Chapter 00 is a quick start for setup, verification, and troubleshooting:
 
 1. Real-World Analogy
 2. Core Concepts
