@@ -80,7 +80,7 @@ This course focuses on **GitHub Copilot CLI**, bringing AI assistance directly t
 
 ## 📖 How This Course Works
 
-Each chapter follows the same pattern:
+Chapters 01–07 use the following learning pattern; Chapter 00 is a quick start for installation and verification:
 
 1. **Real-World Analogy**: Understand the concept through familiar comparisons
 2. **Core Concepts**: Learn the essential knowledge

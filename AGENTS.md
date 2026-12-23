@@ -6,7 +6,8 @@ Beginner-friendly course teaching GitHub Copilot CLI. Educational content, not s
 
 | Path | Purpose |
 |------|---------|
-| `00-07/` | Chapters: analogy → concepts → hands-on → assignment → next |
+| `00-quick-start/` | Quick start: setup and verification |
+| `01-setup-and-first-steps/`–`07-putting-it-together/` | Chapters 01–07: analogy → concepts → hands-on → assignment → next |
 | `samples/book-app-project/` | **Primary sample**: Python CLI book collection app used throughout all chapters |
 | `samples/book-app-project-cs/` | C# version of the book collection app |
 | `samples/book-app-project-js/` | JavaScript version of the book collection app |
@@ -30,7 +31,6 @@ Beginner-friendly course teaching GitHub Copilot CLI. Educational content, not s
 
 - Fix bugs in `samples/book-app-buggy/` or `samples/buggy-code/` — they're intentional
 - Add chapters without updating README.md course table
-- Assume readers know AI/ML terminology
 
 ## Build
 

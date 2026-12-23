@@ -9,12 +9,10 @@ This is a **beginner-friendly educational course** teaching GitHub Copilot CLI. 
 ## Writing Conventions
 
 - **Audience**: Beginners with no AI/ML experience. Explain every technical term on first use.
-- **Tone**: Friendly, encouraging, practical. Avoid jargon without explanation.
 - **Examples**: All code blocks and `copilot` commands must be copy-paste ready. Test them mentally before including.
-- **Naming**: Use kebab-case for session names, file names, and identifiers (e.g., `book-app-review`, not `book app review`).
-- **Command syntax**: Standardize flag format — use `--flag=value` consistently when a value is required, `--flag` when boolean.
+- **Naming**: Use kebab-case for session and descriptive file names; preserve required filenames such as `README.md` and `SKILL.md`, and follow each sample language's existing source-file, code-identifier, and test naming conventions.
+- **Command syntax**: Use `--flag=value` for value flags and `--flag` for boolean flags; pass values to `npm run generate:vhs` as separate arguments, for example `npm run generate:vhs -- --chapter 03`.
 - **Precision**: Don't over-specify tool behavior that may vary across shells or OS. Describe what the user will see, not implementation details.
-- **Fallbacks**: When referencing tool version requirements (e.g., `gh` CLI version), always include upgrade instructions or a manual alternative.
 
 ## Content Conventions (from PR review patterns)
 
@@ -30,11 +28,10 @@ These patterns were mined from actual PR review feedback and represent recurring
 - **Primary sample**: Always use `samples/book-app-project/` (Python) for examples in chapters.
 - **Test framework**: pytest — test files go in `samples/book-app-project/tests/` and follow `test_*.py` naming.
 - **Python version**: 3.10+ (per `samples/book-app-project/pyproject.toml`).
-- **Intentional bugs**: Files in `samples/book-app-buggy/` and `samples/buggy-code/` contain **deliberate bugs** for exercises. Never fix them.
 
 ## Chapter Structure
 
-Every chapter (00–07) follows the same pattern in its `README.md`:
+Chapters 01–07 include the following sections in their `README.md`; Chapter 00 is a quick start for setup, verification, and troubleshooting:
 
 1. Real-World Analogy
 2. Core Concepts
@@ -47,7 +44,7 @@ Do not deviate from this structure when editing or adding chapter content.
 ## Markdown Formatting
 
 - Use standard GitHub-Flavored Markdown.
-- Images go in the repo-root `assets/` directory.
+- Shared images go in the repo-root `assets/` directory; chapter-specific images go in that chapter's `assets/` directory.
 - Use relative links for cross-chapter references (e.g., `../03-development-workflows/README.md`).
 - Emoji usage is encouraged for section headers (matching existing style).
 
@@ -66,5 +63,5 @@ Do not deviate from this structure when editing or adding chapter content.
 | Glossary term introduced | `GLOSSARY.md` — add definition in alphabetical order |
 | npm scripts changed | `package.json`, `AGENTS.md` (build section) |
 | Devcontainer updated | `.devcontainer/devcontainer.json`, Chapter 00 (setup instructions) |
-| Image or banner changed | `assets/` directory, any README referencing the image |
+| Image or banner changed | The relevant root or chapter `assets/` directory, any README referencing the image |
 | Copilot CLI version requirements change | Chapter 00, Chapter 01, `.devcontainer/devcontainer.json` |
