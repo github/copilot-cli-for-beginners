@@ -13,7 +13,6 @@ This is a **beginner-friendly educational course** teaching GitHub Copilot CLI. 
 - **Naming**: Use kebab-case for session and descriptive file names; preserve required filenames such as `README.md` and `SKILL.md`, and follow each sample language's existing source-file, code-identifier, and test naming conventions.
 - **Command syntax**: Use `--flag=value` for value flags and `--flag` for boolean flags; pass values to `npm run generate:vhs` as separate arguments, for example `npm run generate:vhs -- --chapter 03`.
 - **Precision**: Don't over-specify tool behavior that may vary across shells or OS. Describe what the user will see, not implementation details.
-- **Fallbacks**: When referencing tool version requirements (e.g., `gh` CLI version), always include upgrade instructions or a manual alternative.
 
 ## Content Conventions (from PR review patterns)
 
