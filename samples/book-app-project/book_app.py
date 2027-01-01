@@ -50,6 +50,31 @@ def handle_remove():
     print("\nBook removed if it existed.\n")
 
 
+def handle_read() -> None:
+    """Mark the first matching book as read."""
+    title = input("Enter the title of the book to mark as read: ").strip()
+    if not title:
+        print("Please enter a book title.")
+        return
+
+    book = collection.find_book_by_title(title)
+    if book is None:
+        print("Book not found.")
+        return
+    if book.read:
+        print("Book is already marked as read.")
+        return
+
+    try:
+        if collection.mark_as_read(title):
+            print("Book marked as read successfully.")
+        else:
+            print("Book not found.")
+    except OSError as error:
+        book.read = False
+        print(f"Could not save the read status: {error}")
+
+
 def handle_find():
     print("\nFind Books by Author\n")
 
@@ -67,6 +92,7 @@ Commands:
   list     - Show all books
   add      - Add a new book
   remove   - Remove a book by title
+  read     - Mark a book as read by title
   find     - Find books by author
   help     - Show this help message
 """)
@@ -85,6 +111,8 @@ def main():
         handle_add()
     elif command == "remove":
         handle_remove()
+    elif command == "read":
+        handle_read()
     elif command == "find":
         handle_find()
     elif command == "help":

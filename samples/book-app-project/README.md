@@ -22,6 +22,7 @@ It can add, remove, and list books. Also mark them as read.
 * `utils.py` - Helper functions for UI and input
 * `data.json` - Sample book data
 * `tests/test_books.py` - Starter pytest tests
+* `tests/test_book_app.py` - Tests for the `read` command and help text
 
 ---
 
@@ -32,8 +33,11 @@ python book_app.py list
 python book_app.py add
 python book_app.py find
 python book_app.py remove
+python book_app.py read
 python book_app.py help
 ```
+
+To mark a book as read, run `python book_app.py read` and enter its full title, such as `Dune`. Capitalization doesn't matter. If titles repeat, only the first match is used. Run `python book_app.py list` to see the check mark.
 
 ## Running Tests
 
